@@ -124,11 +124,11 @@ def test_service_protocol_and_lifecycle(tmp_path: Path, mock_messaging_server) -
     assert sent_msg.content == "Hello Bob over TCP!"
     assert sent_msg.is_outgoing is True
 
-    # Poll until outgoing packet replaced sender_id with receiver_id
+    # Poll until outgoing packet replaced sender_id with recipient_id
     assert wait_until(lambda: any(p.get("action") == "message" for p in server_pkts))
     msg_pkts = [p for p in server_pkts if p.get("action") == "message"]
     assert len(msg_pkts) >= 1
-    assert msg_pkts[0]["receiver_id"] == "user_bob"
+    assert msg_pkts[0]["recipient_id"] == "user_bob"
     assert "sender_id" not in msg_pkts[0]
 
     # Verify message is cached locally in sqlite
@@ -224,7 +224,7 @@ def test_incoming_message_and_callbacks(tmp_path: Path, mock_messaging_server) -
         "action": "message",
         "message_id": "msg_inc_1",
         "sender_id": "user_bob",
-        "receiver_id": "user_alice",
+        "recipient_id": "user_alice",
         "content": "Hey Alice! How are you?",
         "timestamp": datetime.now().isoformat(),
     }
@@ -268,14 +268,14 @@ def test_history_sync_packet(tmp_path: Path, mock_messaging_server) -> None:
             {
                 "message_id": "hist_1",
                 "sender_id": "user_bob",
-                "receiver_id": "user_alice",
+                "recipient_id": "user_alice",
                 "content": "Old message 1",
                 "timestamp": "2026-11-20T10:00:00",
             },
             {
                 "message_id": "hist_2",
                 "sender_id": "user_alice",
-                "receiver_id": "user_bob",
+                "recipient_id": "user_bob",
                 "content": "Old message 2",
                 "timestamp": "2026-11-20T10:01:00",
             },

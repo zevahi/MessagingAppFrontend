@@ -30,7 +30,7 @@ class MessagingApp(customtkinter.CTk):
         self.configure(fg_color=Theme.BG_ROOT)
 
         # Set default appearance mode (Dark)
-        customtkinter.set_appearance_mode("Dark")
+        customtkinter.set_appearance_mode("Light")
         customtkinter.set_default_color_theme("blue")
 
         self._active_contact: Optional[User] = None

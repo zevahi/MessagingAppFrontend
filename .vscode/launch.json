@@ -6,7 +6,7 @@
             "name": "Main",
             "type": "debugpy",
             "request": "launch",
-            "program": "src/messaging_app/main",
+            "program": "src/messaging_app/main.py",
             "console": "integratedTerminal"
         }
     ]

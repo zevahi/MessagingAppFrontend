@@ -48,12 +48,12 @@ def build_identify(user_id: str, username: str, display_name: str) -> dict[str, 
     }
 
 
-def build_send_message(message_id: str, receiver_id: str, content: str) -> dict[str, Any]:
-    """Build outgoing chat message packet replacing sender_id with receiver_id."""
+def build_send_message(message_id: str, recipient_id: str, content: str) -> dict[str, Any]:
+    """Build outgoing chat message packet"""
     return {
         "action": "message",
         "message_id": message_id,
-        "receiver_id": receiver_id,
+        "recipient_id": recipient_id,
         "content": content,
     }
 

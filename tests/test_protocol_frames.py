@@ -36,11 +36,11 @@ def test_decode_lines_complete_and_partial() -> None:
     assert remaining2 == b""
 
 
-def test_build_send_message_uses_receiver_id() -> None:
-    packet = build_send_message(message_id="m123", receiver_id="user_bob", content="Hello!")
+def test_build_send_message_uses_recipient_id() -> None:
+    packet = build_send_message(message_id="m123", recipient_id="user_bob", content="Hello!")
     assert packet["action"] == "message"
     assert packet["message_id"] == "m123"
-    assert packet["receiver_id"] == "user_bob"
+    assert packet["recipient_id"] == "user_bob"
     assert "sender_id" not in packet
     assert packet["content"] == "Hello!"
 
