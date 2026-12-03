@@ -236,7 +236,7 @@ class TcpMessagingService:
             msg_id = packet.get("message_id", str(uuid.uuid4()).replace("-", "")[:8])
             sender_id = packet.get("sender_id", "unknown")
             recipient_id = (
-                packet.get("recipient_id") or packet.get("recipient_id") or self._current_user.id
+                packet.get("recipient_id") or self._current_user.id
             )
             content = packet.get("content", "")
             ts_str = packet.get("timestamp")
@@ -272,7 +272,7 @@ class TcpMessagingService:
                     m_id = str(item.get("message_id") or uuid.uuid4().hex[:8])
                     s_id = str(item.get("sender_id", ""))
                     r_id = str(
-                        item.get("recipient_id") or item.get("recipient_id") or self._current_user.id
+                        item.get("recipient_id") or self._current_user.id
                     )
                     cnt = str(item.get("content", ""))
                     is_out = s_id == self._current_user.id
