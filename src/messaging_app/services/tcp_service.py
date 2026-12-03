@@ -180,7 +180,7 @@ class TcpMessagingService:
         for cb in list(self._contact_callbacks):
             try:
                 cb(contact)
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
 
         return contact
@@ -215,7 +215,7 @@ class TcpMessagingService:
         for cb in list(self._status_callbacks):
             try:
                 cb(status, detail)
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
 
     def _handle_server_packet(self, packet: dict[str, Any]) -> None:
@@ -223,7 +223,7 @@ class TcpMessagingService:
         action = packet.get("action")
 
         if action == "query_user_response":
-            qid = packet.get("query_id")
+            qid: str | None = packet.get("query_id") # type: ignore
             with self._query_lock:
                 entry = self._pending_queries.get(qid)
                 if entry:
@@ -235,7 +235,9 @@ class TcpMessagingService:
             # Incoming chat message from remote server
             msg_id = packet.get("message_id", str(uuid.uuid4()).replace("-", "")[:8])
             sender_id = packet.get("sender_id", "unknown")
-            recipient_id = packet.get("receiver_id") or packet.get("recipient_id") or self._current_user.id
+            recipient_id = (
+                packet.get("receiver_id") or packet.get("recipient_id") or self._current_user.id
+            )
             content = packet.get("content", "")
             ts_str = packet.get("timestamp")
             try:
@@ -256,7 +258,7 @@ class TcpMessagingService:
             for cb in list(self._message_callbacks):
                 try:
                     cb(msg)
-                except Exception:
+                except Exception:  # noqa: BLE001, S110
                     pass
 
         elif action == "history_sync":
@@ -269,13 +271,15 @@ class TcpMessagingService:
                         continue
                     m_id = str(item.get("message_id") or uuid.uuid4().hex[:8])
                     s_id = str(item.get("sender_id", ""))
-                    r_id = str(item.get("receiver_id") or item.get("recipient_id") or self._current_user.id)
+                    r_id = str(
+                        item.get("receiver_id") or item.get("recipient_id") or self._current_user.id
+                    )
                     cnt = str(item.get("content", ""))
-                    is_out = (s_id == self._current_user.id)
+                    is_out = s_id == self._current_user.id
                     ts_val = item.get("timestamp")
                     try:
                         t_stamp = datetime.fromisoformat(ts_val) if ts_val else datetime.now()
-                    except Exception:
+                    except Exception:  # noqa: BLE001
                         t_stamp = datetime.now()
                     parsed_messages.append(Message(m_id, s_id, r_id, cnt, t_stamp, is_out))
 
@@ -289,5 +293,5 @@ class TcpMessagingService:
                 for cb in list(self._presence_callbacks):
                     try:
                         cb(u_id, online)
-                    except Exception:
+                    except Exception:  # noqa: BLE001, S110
                         pass
